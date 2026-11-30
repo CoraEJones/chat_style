@@ -1,14 +1,14 @@
 # ChatGPT Legacy：可安装的对话风格 skill
 
-这是一套给 Codex 和其他会读取 skill 的代理使用的长期行为规范。它把一种已经用过的回答方式固定下来：理解表面问题背后的真实意图，把分析写清楚，核对事实，用标题、表格和真正有帮助的图组织信息。简单问题短而完整，复杂问题充分展开。回答用自然、成熟的中文，不用工程状态汇报，也不用客服话术。信息类回答结束后停住，不再追加引导性提问。
+这是一套给 Codex 和其他会读取 skill 的代理使用的长期行为规范。它把一种回答方式固定下来：理解表面问题背后的真实意图，把分析写清楚，核对事实，用标题、表格和真正有帮助的图组织信息。简单问题短而完整，复杂问题充分展开。回答用自然、成熟的中文，不用工程状态汇报，也不用客服话术。信息类回答结束后停住，不再追加引导性提问。
 
-换模型时，保留的是这套行为，而不是某一版模型的权重或 ChatGPT 的原生界面。入口是根目录 [SKILL.md](SKILL.md)。
+换模型时，保留的是这套行为，而不是某一版模型的权重或 ChatGPT 的原生界面。入口是根目录 [SKILL.md](SKILL.md)。规范文件本身就够用，不依赖个人对话或截图。
 
-仓库里的 47 则对话和 105 张图是完整语料，供对照风格。使用时阅读它们，不要改写原回答，也不要另造图片冒充原图。
+本仓库是公开的行为规范，不存放个人 ChatGPT 对话、分享页或截图。
 
 ## 怎么约束 Codex
 
-需要两层一起用。`~/.codex/AGENTS.md` 是每次对话都在的精简底线；本技能在问题匹配时再加载排版、推理、视觉细则和范例。只装技能、不合并全局指令，其他项目里不会自动带上这套底线。只复制全局指令、不安装技能，代理看不到范例和细则。
+需要两层一起用。`~/.codex/AGENTS.md` 是每次对话都在的精简底线；本技能在问题匹配时再加载排版、推理和视觉细则。只装技能、不合并全局指令，其他项目里不会自动带上这套底线。只复制全局指令、不安装技能，代理读不到按需加载的细则。
 
 推理强度和回答长短是两件事。下面的 `model_reasoning_effort = "high"` 提高的是分析投入。简单题仍然应当短而完整，复杂题展开到什么程度，由 [AGENTS.md](AGENTS.md) 第 4 节和 [SKILL.md](SKILL.md) 决定，不由这个配置项决定。
 
@@ -44,7 +44,7 @@ web_search = "live"
 
 ### 3. 安装技能本身
 
-Codex 读取的是 `~/.codex/skills/<目录名>/SKILL.md`。把本仓库整个目录装到技能名对应的文件夹，使目录名与 [SKILL.md](SKILL.md) 开头的 `name: chatgpt-legacy` 一致。只拷贝一个 `SKILL.md`、不带同目录的规范、`examples/` 和 `evals/`，文中的链接会失效。
+Codex 读取的是 `~/.codex/skills/<目录名>/SKILL.md`。把本仓库整个目录装到技能名对应的文件夹，使目录名与 [SKILL.md](SKILL.md) 开头的 `name: chatgpt-legacy` 一致。只拷贝一个 `SKILL.md`、不带同目录的规范和 `evals/`，文中的链接会失效。
 
 macOS / Linux：
 
@@ -73,27 +73,17 @@ git clone https://github.com/CoraEJones/chat_style.git %USERPROFILE%\.codex\skil
 
 | 路径 | 作用 |
 | --- | --- |
-| [SKILL.md](SKILL.md) | 技能入口：何时使用、先读哪些文件、回答时遵守什么、如何对照范例 |
+| [SKILL.md](SKILL.md) | 技能入口：何时使用、先读哪些文件、回答时遵守什么 |
 | [AGENTS.md](AGENTS.md) | 十节精简底线，复制或合并进 `~/.codex/AGENTS.md` |
 | [config.example.toml](config.example.toml) | 建议合并的三个配置键，不是已经写好的本机配置 |
 | [STYLE.md](STYLE.md) | 语言气质和 Markdown 排版 |
 | [REASONING.md](REASONING.md) | 分析框架、输出深度、事实与来源 |
-| [VISUALIZATION.md](VISUALIZATION.md) | 图文、数据图和交互页面的使用边界，以及已入库的视觉形式 |
-| [examples/](examples/INDEX.md) | 47 则真实对话和 105 张图。总表是 [examples/INDEX.md](examples/INDEX.md)，原文在 `examples/collected/`，图片在 `examples/collected/assets/` |
-| [evals/test_questions.md](evals/test_questions.md) | 固定测试题。换模型时用同一组题，不要替换旧题 |
+| [VISUALIZATION.md](VISUALIZATION.md) | 图文、数据图和交互页面的使用边界，以及优先使用的视觉形式 |
+| [evals/test_questions.md](evals/test_questions.md) | 固定的通用测试题。换模型时用同一组题，不要替换旧题 |
 | [evals/quality_rubric.md](evals/quality_rubric.md) | 八个维度的风格评分和权重 |
-| [evals/USER_MATERIALS.md](evals/USER_MATERIALS.md) | 若继续补充个人真实问题或新范例，需要哪些材料 |
-| [scripts/](scripts/) | 从公开分享页提取可见文本的维护脚本。使用技能时不必运行 |
+| [evals/USER_MATERIALS.md](evals/USER_MATERIALS.md) | 公开仓库不收录个人对话；校准只用上面两份通用材料 |
 | [agents/openai.yaml](agents/openai.yaml) | Codex 技能列表中的显示名和默认提示 |
-
-分类导读：`examples/science.md`、`history.md`、`philosophy.md`、`finance.md`、`technology.md`、`garment.md`、`conversation.md`、`complex.md`、`visualization.md`。
-
-## 语料里有什么
-
-八类都已有案例：科学、历史政治、哲学、经济金融、日常交流（含旅行与生活决策）、技术（含服装外贸与打板）、作为图文能力出现的视觉呈现，以及一则独立的跨领域综合。图片覆盖对比图、大数字指标卡、条形图、并列流程卡，以及各类里已经保存的层次条、因果图、折线和结构示意。索引和每张图的归属以 [examples/INDEX.md](examples/INDEX.md) 为准。
-
-这些是风格样本，不是新的事实数据库。回答当前问题时仍要核对时效性和专业事实，不能把范例里的数字搬到另一题上。
 
 ## 换模型之后怎么检查
 
-用 [evals/test_questions.md](evals/test_questions.md) 的同一组通用题作答，再按 [evals/quality_rubric.md](evals/quality_rubric.md) 打分。先看八个维度各自的升降，再看综合分。字数和有没有加粗，不能代替这个检查。通用题末尾留有个人真实问题的位置；补入之后与通用题一起保留，不要用新题换掉旧题。
+用 [evals/test_questions.md](evals/test_questions.md) 的同一组通用题作答，再按 [evals/quality_rubric.md](evals/quality_rubric.md) 打分。先看八个维度各自的升降，再看综合分。字数和有没有加粗，不能代替这个检查。
