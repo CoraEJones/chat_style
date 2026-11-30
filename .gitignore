@@ -1,0 +1,11 @@
+# 提取过程中的本地缓存、虚拟环境和密钥。不要提交。
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+.env
+.env.*
+*.html
+html-cache/
+share-cache/
